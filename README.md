@@ -17,7 +17,7 @@ Server: `https://dmoney.roadtocareer.net`
 ## Project structure
 
 ```
-dmoney-k6-assignment/
+-Performance-Testing-with-K6/
 ├── dmoney-transactions.js   # main 2-minute load test
 ├── seed-users.js            # creates, activates and funds the 6 test users
 ├── data/users.json          # test users created by seed-users.js
