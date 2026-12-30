@@ -1,6 +1,6 @@
 // Creates the 6 test users (2 Agents, 2 Customers, 2 Merchants), activates them
 // and gives them starting balance. Run once before the load test:
-//   k6 run seed-users.js
+//   k6 run -e ADMIN_PASSWORD=... -e SYSTEM_PASSWORD=... seed-users.js
 // The created users are saved to data/users.json.
 import http from 'k6/http';
 import { check, fail } from 'k6';
@@ -8,7 +8,9 @@ import { check, fail } from 'k6';
 const base_url = __ENV.BASE_URL || 'https://dmoney.roadtocareer.net';
 const partnerKey = __ENV.PARTNER_KEY || 'ROADTOSDET';
 const gmailBase = __ENV.GMAIL_BASE || 'k6.dmoney.loadtest'; // remote server only accepts @gmail.com
-const password = '1234';
+const password = '1234'; // for the new test users only
+const adminPassword = __ENV.ADMIN_PASSWORD;
+const systemPassword = __ENV.SYSTEM_PASSWORD;
 
 export const options = {
   vus: 1,
@@ -41,8 +43,10 @@ function deposit(token, from, to, amount) {
 }
 
 export function setup() {
-  const adminToken = directLogin('admin@dmoney.com', '1234');
-  const systemToken = directLogin('system@dmoney.com', '1234');
+  if (!adminPassword || !systemPassword) fail('Set ADMIN_PASSWORD and SYSTEM_PASSWORD first (see README)');
+
+  const adminToken = directLogin('admin@dmoney.com', adminPassword);
+  const systemToken = directLogin('system@dmoney.com', systemPassword);
   if (!adminToken || !systemToken) fail('Admin/SYSTEM login failed');
 
   // Unique 11-digit phone numbers for this run: 01 + 8 digits of time + index

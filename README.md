@@ -72,7 +72,8 @@ Requirements: [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) (teste
 
 ```bash
 # 1. Create, activate and fund 6 fresh test users (writes data/users.json)
-k6 run seed-users.js
+#    Use the DMoney admin and SYSTEM account passwords
+k6 run -e ADMIN_PASSWORD=<admin-password> -e SYSTEM_PASSWORD=<system-password> seed-users.js
 
 # 2. Run the 2-minute load test (writes reports/report.html)
 k6 run dmoney-transactions.js
@@ -81,6 +82,8 @@ k6 run dmoney-transactions.js
 # PowerShell:
 $env:K6_WEB_DASHBOARD="true"; $env:K6_WEB_DASHBOARD_EXPORT="reports/dashboard-report.html"; k6 run dmoney-transactions.js
 ```
+
+Required for `seed-users.js`: `ADMIN_PASSWORD` and `SYSTEM_PASSWORD`. They are not stored in the code.
 
 Optional environment variables: `BASE_URL`, `PARTNER_KEY`, `RATE` (requests/second per flow, default 2), `GMAIL_BASE` (seed script only, because the server only accepts `@gmail.com` addresses).
 

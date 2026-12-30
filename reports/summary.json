@@ -10,28 +10,28 @@
         "id": "5c0f8025f7e0b6654089e5b00e950f1a",
         "groups": [],
         "checks": [
-            {
-              "name": "login OTP sent",
-              "path": "::setup::login OTP sent",
-              "id": "f75d2d00f1fdd34575813e50392bad46",
-              "passes": 6,
-              "fails": 0
-            },
-            {
-              "name": "verify OTP status is 200",
-              "path": "::setup::verify OTP status is 200",
-              "id": "75765885f5b8ca8e0095a32ba86c501a",
-              "passes": 6,
-              "fails": 0
-            },
-            {
-              "fails": 0,
-              "name": "token is returned",
-              "path": "::setup::token is returned",
-              "id": "379b38cc995f5bac20365eb2ffbe09b6",
-              "passes": 6
-            }
-          ]
+          {
+            "name": "login OTP sent",
+            "path": "::setup::login OTP sent",
+            "id": "f75d2d00f1fdd34575813e50392bad46",
+            "passes": 6,
+            "fails": 0
+          },
+          {
+            "name": "verify OTP status is 200",
+            "path": "::setup::verify OTP status is 200",
+            "id": "75765885f5b8ca8e0095a32ba86c501a",
+            "passes": 6,
+            "fails": 0
+          },
+          {
+            "fails": 0,
+            "name": "token is returned",
+            "path": "::setup::token is returned",
+            "id": "379b38cc995f5bac20365eb2ffbe09b6",
+            "passes": 6
+          }
+        ]
       }
     ],
     "checks": [
@@ -627,13 +627,5 @@
         "rate": 5283.388260335234
       }
     }
-  },
-  "setup_data": {
-    "merchant2": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoiMDE4MTk5NDIyNzUiLCJyb2xlIjoiTWVyY2hhbnQiLCJpYXQiOjE3OTI3ODIwNDEsImV4cCI6MTc5Mjc4NTY0MX0.zxclDbetkil2QKPBNVnoJqo5xtD14bgIfNKR_9G0Jy4",
-    "agent1": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoiMDE4MTk5NDIyNzAiLCJyb2xlIjoiQWdlbnQiLCJpYXQiOjE3OTI3ODIwNDEsImV4cCI6MTc5Mjc4NTY0MX0.xd3Qu3t_u4fB2upb3lJN1d9MOMTY1Gf9F5Nwb5pxPwE",
-    "agent2": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoiMDE4MTk5NDIyNzEiLCJyb2xlIjoiQWdlbnQiLCJpYXQiOjE3OTI3ODIwNDEsImV4cCI6MTc5Mjc4NTY0MX0.fEiJrfKDQl9I4MSEcFaXcy4n6mz2Mk8zMv-tIakVgkQ",
-    "customer1": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoiMDE4MTk5NDIyNzIiLCJyb2xlIjoiQ3VzdG9tZXIiLCJpYXQiOjE3OTI3ODIwNDIsImV4cCI6MTc5Mjc4NTY0Mn0.M2RHIg87HZta6iKBjGPdYMa0dIrU-HrpHSqvPqYPwcI",
-    "customer2": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoiMDE4MTk5NDIyNzMiLCJyb2xlIjoiQ3VzdG9tZXIiLCJpYXQiOjE3OTI3ODIwNDIsImV4cCI6MTc5Mjc4NTY0Mn0.M4eTBRR65_Tafuf9mzpWsTe_tf8MHmndTAzHrtgnBc0",
-    "merchant1": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZGVudGlmaWVyIjoiMDE4MTk5NDIyNzQiLCJyb2xlIjoiTWVyY2hhbnQiLCJpYXQiOjE3OTI3ODIwNDEsImV4cCI6MTc5Mjc4NTY0MX0.FJmc544Hf5Uva4DyKw7wPVgo0sehhzKjKYpCzytt85k"
   }
 }

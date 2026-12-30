@@ -159,6 +159,7 @@ export function sendMoney(tokens) { transaction('sendmoney', tokens); }
 export function payment(tokens) { transaction('payment', tokens); }
 
 export function handleSummary(data) {
+  delete data.setup_data; // holds login tokens, keep them out of the reports
   return {
     'reports/report.html': htmlReport(data, { title: 'DMoney Transaction Load Test' }),
     'reports/summary.json': JSON.stringify(data, null, 2),
