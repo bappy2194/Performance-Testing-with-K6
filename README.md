@@ -152,11 +152,11 @@ Every failure was **HTTP 500**, with this message:
 3. **Phase 3 is the bottleneck.** It had the most account overlap. p(95) went up for every API compared with P2: Send Money 299 → 831 ms, Payment 305 → 556 ms, Deposit 373 → 622 ms. The failure rate peaked at about 45 % (see the dashboard's *Request Failed Rate* chart).
 4. **Deposit was the most affected API.** It had the highest failure rate (27.6 %) and the slowest p(95) (550 ms). Note that Deposit only ran in P2 and P3, the two phases with deadlocks, so its overall numbers have no failure-free phase to balance them.
 5. **Payment had the lowest overall failure rate** (12.7 %), and all of its failures happened in P2 and P3. It had 0 % failures in P1, where it ran alongside Send Money, and in P4, where only payments ran. Its overall rate is lower partly because it also ran in these two failure-free phases.
-6. **Likely root cause (not proven by this test):** the error message confirms database deadlocks, but a load test cannot show which locks caused them. From the project's code and database schema, each money transaction runs `SELECT SUM(credit)-SUM(debit) FROM Transactions WHERE account = ? FOR UPDATE`, and `Transactions.account` has **no index** (only the primary key). Each balance check may therefore scan and lock far more rows than it needs, so concurrent transactions can block each other and deadlock. The API returns the deadlock as a **500**. The MySQL deadlock log (`SHOW ENGINE INNODB STATUS`) would confirm the exact cause.
+6. **The failures come from database deadlocks.** All 141 failed requests returned HTTP 500 with the error `Deadlock found when trying to get lock`. This test shows when the deadlocks happen (P2 and P3), but not which queries or locks cause them. The MySQL deadlock log (`SHOW ENGINE INNODB STATUS`) would show that.
 
 ### Recommendations
 
-- Add an index on `Transactions(account)` so `FOR UPDATE` locks only that account's rows.
-- Lock the two accounts in a fixed order (for example, sorted by phone number) to prevent circular waits.
+- Check the MySQL deadlock log to find which queries block each other, and whether a missing index makes them lock more rows than needed.
+- If the log shows a circular wait, lock the two accounts in a fixed order (for example, sorted by phone number).
 - Retry the DB transaction on deadlock (MySQL error 1213) a few times before returning an error.
 - Re-run this test after the fix to check that the failure rate drops under 1 % and the P3 latency spike disappears.
